@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const { generate, getAll, getOne, update, remove, bulkDelete } = require('../controllers/contentController');
+const { protect } = require('../middleware/authMiddleware');
+const { generateLimiter } = require('../middleware/rateLimiter');
+router.use(protect);
+router.post('/generate', generateLimiter, generate);
+router.get('/', getAll);
+router.get('/:id', getOne);
+router.put('/:id', update);
+router.delete('/bulk', bulkDelete);
+router.delete('/:id', remove);
+module.exports = router;
